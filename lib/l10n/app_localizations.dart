@@ -1070,6 +1070,102 @@ abstract class AppLocalizations {
   /// **'¿Seguro que quieres eliminar esta transacción?'**
   String get dialog_tx_delete_confirm;
 
+  /// No description provided for @receipt_review_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar comprobante'**
+  String get receipt_review_title;
+
+  /// No description provided for @receipt_review_error_title.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos leer este comprobante'**
+  String get receipt_review_error_title;
+
+  /// No description provided for @receipt_review_detected_title.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto detectado'**
+  String get receipt_review_detected_title;
+
+  /// No description provided for @receipt_review_no_ocr_text.
+  ///
+  /// In es, this message translates to:
+  /// **'No se detectó texto. Completa la transacción manualmente.'**
+  String get receipt_review_no_ocr_text;
+
+  /// No description provided for @receipt_review_source_label.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen detectado'**
+  String get receipt_review_source_label;
+
+  /// No description provided for @receipt_review_source_yape.
+  ///
+  /// In es, this message translates to:
+  /// **'Yape'**
+  String get receipt_review_source_yape;
+
+  /// No description provided for @receipt_review_source_bcp.
+  ///
+  /// In es, this message translates to:
+  /// **'BCP'**
+  String get receipt_review_source_bcp;
+
+  /// No description provided for @receipt_review_source_falabella.
+  ///
+  /// In es, this message translates to:
+  /// **'Falabella'**
+  String get receipt_review_source_falabella;
+
+  /// No description provided for @receipt_review_source_unknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconocido'**
+  String get receipt_review_source_unknown;
+
+  /// No description provided for @receipt_review_raw_copied.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto detectado copiado'**
+  String get receipt_review_raw_copied;
+
+  /// No description provided for @receipt_review_project_label.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyecto / Meta'**
+  String get receipt_review_project_label;
+
+  /// No description provided for @receipt_review_activity_label.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad'**
+  String get receipt_review_activity_label;
+
+  /// No description provided for @receipt_review_activity_optional.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad opcional'**
+  String get receipt_review_activity_optional;
+
+  /// No description provided for @receipt_review_category_optional.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarea opcional'**
+  String get receipt_review_category_optional;
+
+  /// No description provided for @receipt_review_select_account.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona una cuenta'**
+  String get receipt_review_select_account;
+
+  /// No description provided for @receipt_review_select_project.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un proyecto o meta'**
+  String get receipt_review_select_project;
+
   /// No description provided for @dialog_category_edit_project_title.
   ///
   /// In es, this message translates to:

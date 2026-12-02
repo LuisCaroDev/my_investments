@@ -13,6 +13,10 @@ class ProjectRepository {
   }) : _localDataSource = localDataSource,
        _changeRecorder = changeRecorder;
 
+  List<Project> getAllProjects() {
+    return _localDataSource.getProjects();
+  }
+
   Future<void> addProject(Project project, {required ProjectType type}) async {
     final typedProject = project.copyWith(type: type);
     final projects = _localDataSource.getProjects();

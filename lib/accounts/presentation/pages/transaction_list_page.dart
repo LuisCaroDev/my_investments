@@ -120,19 +120,19 @@ class _TransactionListView extends StatelessWidget {
 
   Widget _buildBody(BuildContext context, TransactionListState state) {
     final l10n = AppLocalizations.of(context)!;
-    return SafeArea(
-      top: false,
-      bottom: false,
-      child: switch (state) {
-        TransactionListLoading() => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        TransactionListError(message: final msg) => Center(
-          child: Text(l10n.common_error_msg(msg)),
-        ),
-        TransactionListLoaded() => _TransactionListContent(state: state),
-      },
-    );
+    return switch (state) {
+      TransactionListLoading() => SafeArea(
+        top: false,
+        bottom: false,
+        child: const Center(child: CircularProgressIndicator()),
+      ),
+      TransactionListError(message: final msg) => SafeArea(
+        top: false,
+        bottom: false,
+        child: Center(child: Text(l10n.common_error_msg(msg))),
+      ),
+      TransactionListLoaded() => _TransactionListContent(state: state),
+    };
   }
 
   void _addTransaction(
@@ -183,126 +183,133 @@ class _TransactionListContent extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final sortLabels = _getSortLabels(l10n);
     return SingleChildScrollView(
-      padding: EdgeInsets.only(
-        top: theme.density.baseContentPadding,
-        left: theme.density.baseContentPadding,
-        right: theme.density.baseContentPadding,
-        bottom: theme.density.baseContentPadding + 80,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: theme.density.baseContentPadding,
+            left: theme.density.baseContentPadding,
+            right: theme.density.baseContentPadding,
+            bottom: theme.density.baseContentPadding,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l10n.transaction_list_filter_category).small.medium,
-              const Spacer(),
-              OutlineButton(
-                onPressed: () => _showSortMenu(context),
-                size: ButtonSize.small,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+              Row(
+                children: [
+                  Text(l10n.transaction_list_filter_category).small.medium,
+                  const Spacer(),
+                  OutlineButton(
+                    onPressed: () => _showSortMenu(context),
+                    size: ButtonSize.small,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(RadixIcons.mixerHorizontal, size: 14),
+                        const Gap(6),
+                        Text(
+                          sortLabels[state.sort] ??
+                              l10n.transaction_list_sort_label,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const Gap(8),
+              Select<String?>(
+                value: state.selectedOperationalTaskId,
+                onChanged: (value) {
+                  context.read<TransactionListCubit>().selectOperationalTask(
+                    value,
+                  );
+                },
+                placeholder: Text(l10n.transaction_list_category_all),
+                itemBuilder: (context, value) {
+                  if (value == null) {
+                    return Text(l10n.transaction_list_category_all);
+                  }
+                  final task = state.operationalTasks.firstWhere(
+                    (c) => c.id == value,
+                  );
+                  return Text(task.name);
+                },
+                popup: (context) {
+                  final activityTasks = state.operationalTasks
+                      .where((c) => c.activityId != null)
+                      .toList();
+                  final projectTasks = state.operationalTasks
+                      .where((c) => c.activityId == null)
+                      .toList();
+        
+                  return SelectPopup(
+                    items: SelectItemList(
+                      children: [
+                        SelectItemButton(
+                          value: null,
+                          child: Text(l10n.transaction_list_category_all),
+                        ),
+                        if (activityTasks.isNotEmpty)
+                          SelectGroup(
+                            headers: [
+                              SelectLabel(child: Text(l10n.common_activity)),
+                            ],
+                            children: activityTasks
+                                .map(
+                                  (cat) => SelectItemButton(
+                                    value: cat.id,
+                                    child: Text(cat.name),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        if (projectTasks.isNotEmpty)
+                          SelectGroup(
+                            headers: [
+                              SelectLabel(child: Text(l10n.common_project)),
+                            ],
+                            children: projectTasks
+                                .map(
+                                  (cat) => SelectItemButton(
+                                    value: cat.id,
+                                    child: Text(cat.name),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const Gap(16),
+              if (state.filteredTransactions.isEmpty)
+                EmptyState(
+                  icon: RadixIcons.cardStack,
+                  title: l10n.transaction_list_empty,
+                  subtitle: l10n.transaction_list_empty_filter,
+                )
+              else
+                Column(
+                  spacing: 8,
                   children: [
-                    const Icon(RadixIcons.mixerHorizontal, size: 14),
-                    const Gap(6),
-                    Text(
-                      sortLabels[state.sort] ??
-                          l10n.transaction_list_sort_label,
+                    ...state.filteredTransactions.map(
+                      (t) => TransactionTile(
+                        transaction: t,
+                        operationalTasks: state.operationalTasks,
+                        onEdit: () => _editTransaction(context, t),
+                        onDelete: () {
+                          context.read<TransactionListCubit>().deleteTransaction(
+                            t.id,
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),
-              ),
             ],
           ),
-          const Gap(8),
-          Select<String?>(
-            value: state.selectedOperationalTaskId,
-            onChanged: (value) {
-              context.read<TransactionListCubit>().selectOperationalTask(value);
-            },
-            placeholder: Text(l10n.transaction_list_category_all),
-            itemBuilder: (context, value) {
-              if (value == null) {
-                return Text(l10n.transaction_list_category_all);
-              }
-              final task = state.operationalTasks.firstWhere(
-                (c) => c.id == value,
-              );
-              return Text(task.name);
-            },
-            popup: (context) {
-              final activityTasks = state.operationalTasks
-                  .where((c) => c.activityId != null)
-                  .toList();
-              final projectTasks = state.operationalTasks
-                  .where((c) => c.activityId == null)
-                  .toList();
-
-              return SelectPopup(
-                items: SelectItemList(
-                  children: [
-                    SelectItemButton(
-                      value: null,
-                      child: Text(l10n.transaction_list_category_all),
-                    ),
-                    if (activityTasks.isNotEmpty)
-                      SelectGroup(
-                        headers: [
-                          SelectLabel(child: Text(l10n.common_activity)),
-                        ],
-                        children: activityTasks
-                            .map(
-                              (cat) => SelectItemButton(
-                                value: cat.id,
-                                child: Text(cat.name),
-                              ),
-                            )
-                            .toList(),
-                      ),
-                    if (projectTasks.isNotEmpty)
-                      SelectGroup(
-                        headers: [
-                          SelectLabel(child: Text(l10n.common_project)),
-                        ],
-                        children: projectTasks
-                            .map(
-                              (cat) => SelectItemButton(
-                                value: cat.id,
-                                child: Text(cat.name),
-                              ),
-                            )
-                            .toList(),
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
-          const Gap(16),
-          if (state.filteredTransactions.isEmpty)
-            EmptyState(
-              icon: RadixIcons.cardStack,
-              title: l10n.transaction_list_empty,
-              subtitle: l10n.transaction_list_empty_filter,
-            )
-          else
-            Column(
-              spacing: 8,
-              children: [
-                ...state.filteredTransactions.map(
-                  (t) => TransactionTile(
-                    transaction: t,
-                    operationalTasks: state.operationalTasks,
-                    onEdit: () => _editTransaction(context, t),
-                    onDelete: () {
-                      context.read<TransactionListCubit>().deleteTransaction(
-                        t.id,
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-        ],
+        ),
       ),
     );
   }

@@ -523,6 +523,55 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Seguro que quieres eliminar esta transacción?';
 
   @override
+  String get receipt_review_title => 'Revisar comprobante';
+
+  @override
+  String get receipt_review_error_title => 'No pudimos leer este comprobante';
+
+  @override
+  String get receipt_review_detected_title => 'Texto detectado';
+
+  @override
+  String get receipt_review_no_ocr_text =>
+      'No se detectó texto. Completa la transacción manualmente.';
+
+  @override
+  String get receipt_review_source_label => 'Origen detectado';
+
+  @override
+  String get receipt_review_source_yape => 'Yape';
+
+  @override
+  String get receipt_review_source_bcp => 'BCP';
+
+  @override
+  String get receipt_review_source_falabella => 'Falabella';
+
+  @override
+  String get receipt_review_source_unknown => 'Desconocido';
+
+  @override
+  String get receipt_review_raw_copied => 'Texto detectado copiado';
+
+  @override
+  String get receipt_review_project_label => 'Proyecto / Meta';
+
+  @override
+  String get receipt_review_activity_label => 'Actividad';
+
+  @override
+  String get receipt_review_activity_optional => 'Actividad opcional';
+
+  @override
+  String get receipt_review_category_optional => 'Tarea opcional';
+
+  @override
+  String get receipt_review_select_account => 'Selecciona una cuenta';
+
+  @override
+  String get receipt_review_select_project => 'Selecciona un proyecto o meta';
+
+  @override
   String get dialog_category_edit_project_title => 'Editar Tarea de Proyecto';
 
   @override

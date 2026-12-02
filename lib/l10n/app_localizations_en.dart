@@ -519,6 +519,55 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to delete this transaction?';
 
   @override
+  String get receipt_review_title => 'Review Receipt';
+
+  @override
+  String get receipt_review_error_title => 'We couldn\'t read this receipt';
+
+  @override
+  String get receipt_review_detected_title => 'Detected text';
+
+  @override
+  String get receipt_review_no_ocr_text =>
+      'No text was detected. Complete the transaction manually.';
+
+  @override
+  String get receipt_review_source_label => 'Detected source';
+
+  @override
+  String get receipt_review_source_yape => 'Yape';
+
+  @override
+  String get receipt_review_source_bcp => 'BCP';
+
+  @override
+  String get receipt_review_source_falabella => 'Falabella';
+
+  @override
+  String get receipt_review_source_unknown => 'Unknown';
+
+  @override
+  String get receipt_review_raw_copied => 'Detected text copied';
+
+  @override
+  String get receipt_review_project_label => 'Project / Goal';
+
+  @override
+  String get receipt_review_activity_label => 'Activity';
+
+  @override
+  String get receipt_review_activity_optional => 'Optional activity';
+
+  @override
+  String get receipt_review_category_optional => 'Optional task';
+
+  @override
+  String get receipt_review_select_account => 'Select account';
+
+  @override
+  String get receipt_review_select_project => 'Select project or goal';
+
+  @override
   String get dialog_category_edit_project_title => 'Edit Project Task';
 
   @override

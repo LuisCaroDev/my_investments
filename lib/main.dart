@@ -11,6 +11,7 @@ import 'package:capitalflow/core/theme/app_theme.dart';
 import 'package:capitalflow/core/router/app_router.dart';
 import 'package:capitalflow/core/i18n/shadcn_localizations_es.dart';
 import 'package:capitalflow/auth/data/repositories/auth_repository.dart';
+import 'package:capitalflow/accounts/presentation/widgets/shared_receipt_listener.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -69,45 +70,49 @@ class _MyInvestmentsAppState extends State<MyInvestmentsApp> {
     return AppDependenciesScope(
       prefs: widget.prefs,
       authRepository: widget.authRepository,
-      builder: (context, settingsState) => ShadcnApp.router(
-        scaling: AdaptiveScaling.only(sizeScaling: 1.5, radiusScaling: 1),
-        title: 'CapitalFlow',
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        themeMode: settingsState.themeMode,
-        routerConfig: appRouter,
-        localizationsDelegates: [
-          const FallbackShadcnLocalizationsDelegate(),
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: settingsState.appLocale == 'system'
-            ? null
-            : Locale(settingsState.appLocale),
-        builder: (context, child) {
-          final theme = Theme.of(context);
-          final isDark = theme.brightness == Brightness.dark;
+      builder: (context, settingsState) => SharedReceiptListener(
+        child: ShadcnApp.router(
+          scaling: AdaptiveScaling.only(sizeScaling: 1.5, radiusScaling: 1),
+          title: 'CapitalFlow',
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: settingsState.themeMode,
+          routerConfig: appRouter,
+          localizationsDelegates: [
+            const FallbackShadcnLocalizationsDelegate(),
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: settingsState.appLocale == 'system'
+              ? null
+              : Locale(settingsState.appLocale),
+          builder: (context, child) {
+            final theme = Theme.of(context);
+            final isDark = theme.brightness == Brightness.dark;
 
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle(
-              statusBarColor: const Color(
-                0x00000000,
-              ), // Colors.transparent is Material
-              statusBarIconBrightness: isDark
-                  ? Brightness.light
-                  : Brightness.dark,
-              statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-              systemNavigationBarColor: theme.colorScheme.background,
-              systemNavigationBarIconBrightness: isDark
-                  ? Brightness.light
-                  : Brightness.dark,
-            ),
-            child: child ?? const SizedBox.shrink(),
-          );
-        },
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle(
+                statusBarColor: const Color(
+                  0x00000000,
+                ), // Colors.transparent is Material
+                statusBarIconBrightness: isDark
+                    ? Brightness.light
+                    : Brightness.dark,
+                statusBarBrightness: isDark
+                    ? Brightness.dark
+                    : Brightness.light,
+                systemNavigationBarColor: theme.colorScheme.background,
+                systemNavigationBarIconBrightness: isDark
+                    ? Brightness.light
+                    : Brightness.dark,
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/widgets.dart';
+import 'package:capitalflow/accounts/domain/entities/receipt_import_payload.dart';
 import 'package:capitalflow/accounts/presentation/pages/account_transactions_page.dart';
 import 'package:capitalflow/accounts/presentation/pages/accounts_page.dart';
+import 'package:capitalflow/accounts/presentation/pages/receipt_review_page.dart';
 import 'package:capitalflow/accounts/presentation/pages/transaction_list_page.dart';
 import 'package:capitalflow/auth/presentation/pages/home_gate.dart';
 import 'package:capitalflow/auth/presentation/pages/login_page.dart';
@@ -139,6 +141,16 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final accountId = state.pathParameters['accountId']!;
         return AccountTransactionsPage(accountId: accountId);
+      },
+    ),
+    GoRoute(
+      path: ReceiptReviewPage.route,
+      builder: (context, state) {
+        final payload = state.extra as ReceiptImportPayload?;
+        if (payload == null) {
+          return const HomeGate();
+        }
+        return ReceiptReviewPage(payload: payload);
       },
     ),
   ],
